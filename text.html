@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="l"></div>
+    <button onclick="pa()">Click</button>
+
+    <script>
+        const l = document.querySelector("#l");
+        function pa() {
+            let newelement = document.createElement("button");
+            l.appendChild(newelement);
+            newelement.innerHTML = "New Button";
+        }
+    </script>
+</body>
+
+</html>

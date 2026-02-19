@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="f" oninput="text()" placeholder="Enter the Text" />
+    <br><br>
+    <textarea id="result"></textarea>
+
+    <script>
+        function text() {
+            let text = document.getElementById("f").value;
+            document.getElementById("result").value = text;
+        }
+    </script>
+</body>
+
+</html>

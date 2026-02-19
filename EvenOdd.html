@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <input id="n" type="number" placeholder="Number">
+    <button onclick="check()">Check</button>
+
+    <p id="result"></p>
+
+    <script>
+        function check() {
+            let num = Number(document.getElementById("n").value);
+            let result = document.getElementById("result");
+            switch (num % 2) {
+                case 0:
+                    result.textContent = "Even Number";
+                    break;
+                case 1:
+                    result.textContent = "Odd Number"
+                break;
+                default:
+                    result.textContent = "Error";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
