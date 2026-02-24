@@ -4,25 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatting</title>
+    <title>Quiz Click Answer</title>
 </head>
 
 <body>
 
-    <input type="text" id="t" placeholder="Enter the message.."></input><br><br>
-    <input type="submit" onclick="chatting()"></input><br><br>
-    <textarea id="result"></textarea>
-
+    <h2>Quiz</h2>
+    <div id="quiz"></div>
 
     <script>
 
-        function chatting() {
-            let a = (document.getElementById("t").value);
-            document.getElementById("result").value = a;
+        const question1 = [
+            "what is token",
+            "boolean", "computer", "program", "small component",
+            "small component"
+        ];
 
+        const question2 = [
+            "what is python",
+            "option", "token", "programming", "console",
+            "programming"
+        ];
+
+        const question3 = [
+            "what is css",
+            "counter", "color", "debug", "design",
+            "design"
+        ];
+
+        const quiz = document.getElementById("quiz");
+
+        function showQuestion(qArray) {
+            const questionText = qArray[0];
+            const correctAnswer = qArray[qArray.length - 1];
+
+            const qDiv = document.createElement("div");
+            qDiv.style.marginBottom = "20px";
+
+            const title = document.createElement("h3");
+            title.textContent = questionText;
+            qDiv.appendChild(title);
+
+
+            const ansDiv = document.createElement("div");
+            qDiv.appendChild(ansDiv);
+
+
+            for (let i = 1; i < qArray.length - 1; i++) {
+                const btn = document.createElement("button");
+                btn.textContent = qArray[i];
+
+                btn.onclick = function () {
+                    ansDiv.innerHTML = "";
+
+                    const p = document.createElement("p");
+
+                    if (btn.textContent === correctAnswer) {
+                        p.textContent = "✔ Correct Answer: " + correctAnswer;
+                        p.style.color = "green";
+                    } else {
+                        p.textContent = "❌ Wrong! " + correctAnswer;
+                        p.style.color = "red";
+                    }
+
+                    ansDiv.appendChild(p);
+                };
+
+                qDiv.appendChild(btn);
+                qDiv.appendChild(document.createElement("br"));
+            }
+
+            quiz.appendChild(qDiv);
         }
-    </script>
+        showQuestion(question1);
+        showQuestion(question2);
+        showQuestion(question3);
 
+    </script>
 </body>
 
 </html>

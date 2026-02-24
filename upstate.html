@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP District List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 18px;
+            width: 300px;
+        }
+
+        h2 {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Select District of Uttar Pradesh</h2>
+
+    <select id="district"></select>
+
+    <script>
+        const upDistricts = [
+            "Agra", "Aligarh", "Ambedkar Nagar", "Amethi", "Amroha",
+            "Auraiya", "Ayodhya", "Azamgarh", "Baghpat", "Bahraich",
+            "Ballia", "Balrampur", "Banda", "Barabanki", "Bareilly",
+            "Basti", "Bhadohi", "Bijnor", "Budaun", "Bulandshahr",
+            "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah",
+            "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddha Nagar",
+            "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur",
+            "Hapur", "Hardoi", "Hathras", "Jalaun", "Jaunpur",
+            "Jhansi", "Kannauj", "Kanpur Dehat", "Kanpur Nagar",
+            "Kasganj", "Kaushambi", "Kheri (Lakhimpur Kheri)", "Kushinagar",
+            "Lalitpur", "Lucknow", "Mahoba", "Mahrajganj", "Mainpuri",
+            "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad",
+            "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Prayagraj",
+            "Raebareli", "Rampur", "Saharanpur", "Sambhal", "Sant Kabir Nagar",
+            "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar",
+            "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"
+        ];
+
+        const select = document.getElementById("district");
+
+        upDistricts.forEach(d => {
+            const option = document.createElement("option");
+            option.textContent = d;
+            option.value = d;
+            select.appendChild(option);
+        });
+    </script>
+
+</body>
+
+</html>

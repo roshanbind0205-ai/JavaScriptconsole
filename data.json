@@ -1,0 +1,14 @@
+[
+    {
+"question1":
+"what is python",
+"option":["programming","boolean","token","profile"],
+"correct":1
+    },
+    {
+"question12":
+"what is css",
+"option":["token","design","color","programming"],
+"correct":2
+    }
+]
