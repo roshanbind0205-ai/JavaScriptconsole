@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interval Alerts</title>
+</head>
+
+<body>
+    <img src="./pic/pic2.png" id="d" />
+    <img src="./pic/pic2.png" id="r" />
+    <img src="./pic/pic2.png" id="p" />
+    <img src="./pic/pic2.png" id="t" />
+    <img src="./pic/pic2.png" id="hello" />
+
+    <script>
+        const d = document.querySelector("#d");
+        const r = document.querySelector("#r");
+        const p = document.querySelector("#p");
+        const t = document.querySelector("#t");
+        const h = document.querySelector("#hello");
+
+        d.addEventListener("click", function () {
+            alert("Kishan pagal hai bhai");
+        });
+
+        r.addEventListener("click", function () {
+            alert("Hello Prince");
+        });
+
+        p.addEventListener("click", function () {
+            alert("How are you?");
+        });
+
+        t.addEventListener("click", function () {
+            alert("This is book");
+        });
+
+        h.addEventListener("click", function () {
+            alert("Hello Image ");
+        });
+        let count = 0;
+
+        setInterval(function () {
+            if (count === 0) d.click();
+            if (count === 1) r.click();
+            if (count === 2) p.click();
+            if (count === 3) t.click();
+            if (count === 4) h.click();
+
+            count++;
+
+            if (count > 4) count = 0; 
+        }, 500);
+    </script>
+</body>
+
+</html>

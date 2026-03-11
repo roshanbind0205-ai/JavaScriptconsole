@@ -4,31 +4,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UP District List</title>
+    <title>Question</title>
+
+    <style>
+        .question {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px;
+            color: #333;
+        }
+
+        .option {
+            margin: 10px 20px;
+            padding: 12px;
+            background: #f2f2f2;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #888;
+            width: 200px;
+        }
+
+        #result {
+            font-size: 22px;
+            margin: 20px;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
-    <input type="text" list="f" placeholder="Select District" />
-    <datalist id="f"></datalist>
-<button onclick="UP()"> UP Districts</button>
+
+    <div class="question" id="question">Loading questions...</div>
+
+    <div id="options"></div>
+
+    <div id="result"></div>
+
     <script>
-        function UP() {
+        let questions = [
+            {
+                Question: "What is C++?",
+                Options: ["Programming", "Token", "Option", "Language"],
+                Answer: "Programming"
+            },
 
+            {
+                Question: "Capital of India?",
+                Options: ["Delhi", "New Delhi", "Mumbai", "UP"],
+                Answer: "New Delhi"
+            },
 
-            let Districts = [
-                "Agra", "Aligarh", "Ambedkar Nagar", 
-                "Ayodhya", "Azamgarh", "Baghpat", "Ballia", "Balrampur",
-                "Banda", "Barabanki", "Bareilly", "Basti", "Bhadohi","Varanasi"
-            ];
+            {
+                Question: "National Flower of India?",
+                Options: ["Rose", "Lily", "Sunflower", "Lotus"],
+                Answer: "Lotus"
+            },
 
-            let datalist = document.getElementById("f");
-            datalist.innerHTML = "";
-            for (let i = 0; i < Districts.length; i++) {
-                let option = document.createElement("option");
-                option.value = Districts[i];
-                datalist.appendChild(option);
+            {
+                Question: "What is token?",
+                Options: ["small", "program", "coding", "computer"],
+                Answer: "small"
+            }
+        ];
+
+        let index = 0;
+
+        function Data() {
+            document.getElementById("result").innerText = "";
+
+            let q = questions[index];
+
+            document.getElementById("question").innerText = q.Question;
+
+            let optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+
+            q.Options.forEach(option => {
+                let btn = document.createElement("div");
+                btn.className = "option";
+                btn.innerText = option;
+
+                btn.onclick = function () {
+                    checkAnswer(option);
+                };
+
+                optionsDiv.appendChild(btn);
+            });
+
+            index++;
+            if (index === questions.length) {
+                index = 0;
             }
         }
+
+        function checkAnswer(selected) {
+            let correct = questions[index - 1].Answer;
+
+            if (selected === correct) {
+                document.getElementById("result").innerHTML =
+                    "Correct Answer!";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Wrong Answer! Correct: " + correct;
+                document.getElementById("result").style.color = "red";
+            }
+        }
+
+        Data();
+        setInterval(Data, 4000);
     </script>
 
 </body>

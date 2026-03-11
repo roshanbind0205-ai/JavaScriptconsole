@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clock + Image Slider</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+
+        #clock {
+            font-size: 50px;
+            margin-bottom: 30px;
+            color: #00ff00;
+        }
+
+        #slide {
+            width: 300px;
+            height: 300px;
+            border: 3px solid white;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="clock"></div>
+
+    <img id="slide" src="https://picsum.photos/300/300?random=1" />
+
+    <script>
+        function showTime() {
+            let t = new Date();
+            let h = t.getHours();
+            let m = t.getMinutes();
+            let s = t.getSeconds();
+
+            h = (h < 10 ? "0" : "") + h;
+            m = (m < 10 ? "0" : "") + m;
+            s = (s < 10 ? "0" : "") + s;
+
+            document.getElementById("clock").innerText = `${h} : ${m} : ${s}`;
+        }
+
+        setInterval(showTime, 1000);
+        showTime();
+        let index = 1;
+
+        function changeImage() {
+            index++;
+            if (index > 5) index = 1;
+
+            document.getElementById("slide").src =
+                `https://picsum.photos/300/300?random=${index}`;
+        }
+        setInterval(changeImage, 2000);
+    </script>
+
+</body>
+
+</html>

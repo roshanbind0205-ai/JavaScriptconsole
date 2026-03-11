@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count 1 to 30</title>
+</head>
+
+<body>
+
+<h1 id="set">click</h1>
+    <script>
+        let num = 0;
+        let run;
+
+        function Interval() {
+            let text = document.getElementById("set");
+            num = 0;
+            text.innerText = num;
+
+            clearInterval(run);
+
+            run = setInterval(() => {
+                num++;
+                text.innerText = num;
+                if (num === 30) {
+                    clearInterval(run);
+                }
+
+            }, 1000);
+        }
+
+        document.getElementById("set").addEventListener( "click",Interval);
+    </script>
+
+</body>
+
+</html>

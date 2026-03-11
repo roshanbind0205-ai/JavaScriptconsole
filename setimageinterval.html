@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Process</title>
+</head>
+
+<body>
+
+    <img id="f" src="/pic/pic1.png" width="600" height="400">
+    <script>
+
+        let images = ["/pic/pic1.png", "/pic/pic2.png", "/pic/pic.png", "/pic/new Year.png"];
+        let index = 0;
+
+        setInterval(Data, 1000);
+
+        function Data() {
+            document.getElementById("f").src = images[index];
+            index++;
+
+            if (index == images.length) {
+                index = 0;
+            }
+        };
+
+    </script>
+
+</body>
+
+</html>

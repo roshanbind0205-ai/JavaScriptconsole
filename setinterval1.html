@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Interval</title>
+    <style>
+        #box {
+            width: 200px;
+            height: 140px;
+            font-size: 20px;
+            display: none;
+            border-radius: 10px;
+            padding: 7px;
+            background: turquoise;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>SetInterval</h2>
+    <h1 id="time">0</h1>
+    <div id="box">10 Second Complete</div>
+    <button id="stop">Click</button>
+
+    <script>
+        let number = 0;
+        let timer = setInterval(() => {
+            number++;
+            document.getElementById("time").innerText = number;
+
+            if (number === 15) {
+                clearInterval(timer);
+            }
+        }, 1000);
+
+        setTimeout(() => {
+            document.getElementById("box").style.display = "block";
+        }, 10000);
+
+        document.getElementById("stop").addEventListener("click", ()=>{
+            clearInterval(timer);
+        });
+    </script>
+</body>
+
+</html>

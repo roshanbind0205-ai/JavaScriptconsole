@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Images Click</title>
+</head>
+
+<body>
+
+    <img src="./pic/pic2.png" id="d" data-msg="Kishan pagal hai bhai" />
+    <img src="./pic/pic2.png" id="r" data-msg="Hellow Prince" />
+    <img src="./pic/pic2.png" id="p" data-msg="How are you" />
+    <img src="./pic/pic2.png" id="t" data-msg="I am Fine Bro" />
+    <img src="./pic/pic2.png" id="hello" data-msg="I am Boss" />
+
+    <script>
+
+        function showMessage(event) {
+            const message = event.target.dataset.msg;
+            alert(message);
+        }
+        const allImages = document.querySelectorAll("img");
+        allImages.forEach(img => {
+            img.addEventListener("click", showMessage);
+        });
+
+       
+
+    </script>
+
+</body>
+
+</html>
